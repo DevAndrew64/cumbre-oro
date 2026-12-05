@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  --color-obsidian: #080a09;
+  --color-emerald-night: #0d211b;
+  --color-emerald-deep: #0a1713;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e8cf7a;
+  --color-copper: #c86d51;
+  --color-parchment: #f4efe6;
+  --color-mist: #b9b3a7;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    color: var(--color-parchment);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-gold) 35%, transparent);
+    color: var(--color-parchment);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  /* Superficie de vidrio esmerilado del sistema */
+  .glass {
+    background: color-mix(in oklab, var(--color-emerald-night) 55%, transparent);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    @apply backdrop-blur-2xl backdrop-saturate-150;
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(100deg, #8a6a1c 0%, #d4af37 28%, #f5e2a1 48%, #d4af37 66%, #7d5e17 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Brillo que recorre el botón de Cata Privada */
+  .shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 246 214 / 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: shine 3.8s var(--ease-lux) infinite;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.875rem;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(8 10 9 / 0.55);
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    color: var(--color-parchment);
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .field::placeholder {
+    color: rgb(244 239 230 / 0.35);
+  }
+  .field:focus {
+    outline: none;
+    border-color: color-mix(in oklab, var(--color-gold) 70%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-gold) 14%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: color-mix(in oklab, var(--color-copper) 85%, transparent);
+  }
+  .field[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-copper) 18%, transparent);
+  }
+}
+
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(200 109 81 / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgb(200 109 81 / 0);
+  }
+}
+
+@keyframes gold-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.animate-gold-drift {
+  animation: gold-drift 9s linear infinite;
+}
+
+/* Toasts de vidrio (sonner) */
+[data-sonner-toaster] [data-sonner-toast].lux-toast {
+  background: rgb(13 33 27 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  color: var(--color-parchment);
+  @apply backdrop-blur-xl backdrop-saturate-150;
+  font-family: var(--font-sans);
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px -20px rgb(0 0 0 / 0.8);
+}
+[data-sonner-toaster] [data-sonner-toast].lux-toast [data-description] {
+  color: rgb(244 239 230 / 0.65);
+}
+[data-sonner-toaster] [data-sonner-toast].lux-toast [data-icon] {
+  color: var(--color-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
